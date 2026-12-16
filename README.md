@@ -119,12 +119,6 @@ python analyze.py --run runs/mine
 
 Most of the cost is the judge, which reads the whole filing for every answer. Options: `--limit N` first N filings, `--reuse` take the published reference points and facts, `--stages` run selected stages, `--run DIR` output folder, `--workers N` parallel requests. A stopped run resumes with the same command.
 
-### How a rerun differs from the published run
-
-- The published answers were produced through a local gateway to the same two models. Prompts and request layout are the same as in the published run; the model identifiers differ.
-- Temperature and reasoning were not set, and the exact model versions could not be verified. New answers and therefore new numbers will differ.
-- In the published run, 9 sets of material points that stayed unresolved after one automatic repair were corrected with an AI assistant. The pipeline does not repeat that step.
-
 ## Known limitations
 
 - Six filings per sector do not support sector-level conclusions. The study says nothing about stock returns or portfolio performance.
