@@ -1,0 +1,158 @@
+{
+ "stratum_sizes": {
+  "random": 382,
+  "covered": 51,
+  "rare": 14,
+  "disputed": 52
+ },
+ "cases": [
+  "G002",
+  "G008",
+  "G011",
+  "G016",
+  "G018",
+  "G021",
+  "G022",
+  "G024",
+  "G025",
+  "G035",
+  "G039",
+  "G040",
+  "G048",
+  "G051",
+  "G053",
+  "G054",
+  "G057",
+  "G059",
+  "G061",
+  "G066"
+ ],
+ "counts": {
+  "G024": {
+   "random|C_facts": 3,
+   "random|A_full": 3,
+   "covered|C_facts": 1,
+   "rare|C_facts": 1,
+   "rare|A_full": 1,
+   "disputed|A_full": 1
+  },
+  "G021": {
+   "random|C_facts": 3,
+   "covered|C_facts": 1,
+   "rare|C_facts": 2,
+   "disputed|C_facts": 1
+  },
+  "G039": {
+   "random|A_full": 33,
+   "random|C_facts": 11,
+   "covered|A_full": 6,
+   "covered|C_facts": 1,
+   "disputed|C_facts": 1
+  },
+  "G011": {
+   "random|A_full": 5,
+   "rare|A_full": 1,
+   "disputed|A_full": 2
+  },
+  "G059": {
+   "random|C_facts": 42,
+   "random|A_full": 14,
+   "covered|C_facts": 4,
+   "disputed|C_facts": 5,
+   "disputed|A_full": 3
+  },
+  "G048": {
+   "random|C_facts": 20,
+   "covered|C_facts": 4,
+   "disputed|C_facts": 4
+  },
+  "G002": {
+   "random|C_facts": 10,
+   "random|A_full": 10
+  },
+  "G053": {
+   "random|A_full": 1,
+   "covered|A_full": 3,
+   "rare|A_full": 1
+  },
+  "G057": {
+   "random|C_facts": 5,
+   "random|A_full": 15,
+   "covered|C_facts": 2,
+   "covered|A_full": 7,
+   "disputed|C_facts": 1,
+   "disputed|A_full": 2
+  },
+  "G025": {
+   "random|C_facts": 21,
+   "random|A_full": 7
+  },
+  "G008": {
+   "random|A_full": 18,
+   "random|C_facts": 18,
+   "covered|A_full": 3,
+   "covered|C_facts": 1,
+   "disputed|A_full": 1,
+   "disputed|C_facts": 3
+  },
+  "G018": {
+   "random|A_full": 21,
+   "random|C_facts": 7,
+   "disputed|A_full": 3,
+   "disputed|C_facts": 1
+  },
+  "G040": {
+   "random|C_facts": 6,
+   "covered|C_facts": 3,
+   "rare|C_facts": 1,
+   "disputed|C_facts": 1
+  },
+  "G061": {
+   "random|A_full": 4,
+   "rare|A_full": 1,
+   "disputed|A_full": 1
+  },
+  "G051": {
+   "random|A_full": 9,
+   "random|C_facts": 12,
+   "covered|A_full": 1,
+   "rare|A_full": 2,
+   "rare|C_facts": 3,
+   "disputed|C_facts": 3
+  },
+  "G022": {
+   "random|C_facts": 18,
+   "random|A_full": 18,
+   "covered|C_facts": 4,
+   "covered|A_full": 2,
+   "disputed|A_full": 4,
+   "disputed|C_facts": 2
+  },
+  "G066": {
+   "random|C_facts": 6,
+   "random|A_full": 12,
+   "disputed|C_facts": 1,
+   "disputed|A_full": 2
+  },
+  "G054": {
+   "random|A_full": 8,
+   "random|C_facts": 8,
+   "covered|C_facts": 2,
+   "disputed|A_full": 4,
+   "disputed|C_facts": 2
+  },
+  "G035": {
+   "random|A_full": 4,
+   "random|C_facts": 4,
+   "covered|A_full": 2,
+   "covered|C_facts": 2,
+   "disputed|A_full": 2,
+   "disputed|C_facts": 2
+  },
+  "G016": {
+   "random|A_full": 6,
+   "covered|A_full": 2,
+   "rare|A_full": 1
+  }
+ }
+}

@@ -1,0 +1,138 @@
+{
+  "answers": 544,
+  "invalid_answers": 0,
+  "documents": 68,
+  "events": 594,
+  "events_with_located_quote": 500,
+  "events_without_located_quote": {
+    "only_punctuation_or_symbols_differ": 31,
+    "near_verbatim_90": 36,
+    "assembled_or_paraphrased": 27
+  },
+  "coverage_pct": {
+    "astra/A_full": 6.106446657917246,
+    "astra/C_facts": 7.266807106772505,
+    "opus/A_full": 15.465640664602603,
+    "opus/C_facts": 16.984895511063332
+  },
+  "C_minus_A_coverage": {
+    "astra": {
+      "documents": 68,
+      "mean_pp": 1.1603604488552586,
+      "ci95_pp": [
+        -0.15534260589948282,
+        2.4911117033197474
+      ],
+      "noninferior_5pp": true,
+      "noninferior_3pp": true
+    },
+    "opus": {
+      "documents": 68,
+      "mean_pp": 1.5192548464607287,
+      "ci95_pp": [
+        -0.5201095371132136,
+        3.5955636989644337
+      ],
+      "noninferior_5pp": true,
+      "noninferior_3pp": true
+    }
+  },
+  "C_minus_A_located_quotes_only": {
+    "astra": {
+      "documents": 67,
+      "mean_pp": 1.6141507745985353,
+      "ci95_pp": [
+        0.09084447890418046,
+        3.1980351220090015
+      ],
+      "noninferior_5pp": true,
+      "noninferior_3pp": true
+    },
+    "opus": {
+      "documents": 67,
+      "mean_pp": 0.9592376943123213,
+      "ci95_pp": [
+        -1.2778557988446047,
+        3.169020966595593
+      ],
+      "noninferior_5pp": true,
+      "noninferior_3pp": true
+    }
+  },
+  "C_minus_A_claim_support": {
+    "astra": {
+      "documents": 68,
+      "mean_pp": -0.5514705882352942,
+      "ci95_pp": [
+        -1.1948529411764706,
+        0.09191176470588236
+      ],
+      "noninferior_5pp": true,
+      "noninferior_3pp": true
+    },
+    "opus": {
+      "documents": 68,
+      "mean_pp": 0.09191176470588236,
+      "ci95_pp": [
+        -1.6544117647058822,
+        2.2058823529411766
+      ],
+      "noninferior_5pp": true,
+      "noninferior_3pp": true
+    }
+  },
+  "C_minus_A_by_form_pp": {
+    "10-K/astra": {
+      "documents": 15,
+      "mean_pp": 3.162454103630574
+    },
+    "10-K/opus": {
+      "documents": 15,
+      "mean_pp": 4.583527583527584
+    },
+    "10-Q/astra": {
+      "documents": 53,
+      "mean_pp": 0.5937301692018673
+    },
+    "10-Q/opus": {
+      "documents": 53,
+      "mean_pp": 0.6520078454040716
+    }
+  },
+  "C_minus_A_without_damaged_events": {
+    "events_removed": 22,
+    "astra": {
+      "documents": 68,
+      "mean_pp": 1.5346919996573976,
+      "ci95_pp": [
+        0.11871010273367548,
+        2.9926743977619843
+      ],
+      "noninferior_5pp": true,
+      "noninferior_3pp": true
+    },
+    "opus": {
+      "documents": 68,
+      "mean_pp": 1.7420712457477163,
+      "ci95_pp": [
+        -0.3150555020959431,
+        3.8323432592734066
+      ],
+      "noninferior_5pp": true,
+      "noninferior_3pp": true
+    }
+  },
+  "events_present_in_facts": {
+    "covered": 242,
+    "missing": 344,
+    "contradicted": 8,
+    "events": 594
+  },
+  "machine_points_vs_human_events": {
+    "documents": 67,
+    "events": 583,
+    "same_pct": 16.5,
+    "partial_pct": 12.3,
+    "none_pct": 71.2
+  }
+}

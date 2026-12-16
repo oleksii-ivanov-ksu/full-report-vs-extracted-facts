@@ -1,0 +1,143 @@
+{
+  "other": {
+    "decisions": 200,
+    "answers_with_decisions": 57,
+    "four_labels": {
+      "agreement_pct": 91.0,
+      "kappa": 0.811
+    },
+    "covered_vs_rest": {
+      "agreement_pct": 96.5,
+      "kappa": 0.906
+    },
+    "covered_vs_rest_weighted": {
+      "agreement_pct": 98.6,
+      "kappa": 0.922
+    },
+    "author_labels_by_judge_label": {
+      "contradicted": {
+        "contradicted": 4,
+        "uncertain": 3,
+        "covered": 1
+      },
+      "covered": {
+        "covered": 46,
+        "uncertain": 5
+      },
+      "missing": {
+        "missing": 131,
+        "covered": 1,
+        "uncertain": 3
+      },
+      "uncertain": {
+        "missing": 5,
+        "uncertain": 1
+      }
+    },
+    "author_minus_judge_coverage_pp": {
+      "A_full": -1.2195121951219523,
+      "C_facts": 0.0
+    },
+    "bias_difference_C_minus_A_pp": {
+      "mean": 1.2195121951219523,
+      "ci95": [
+        -1.2942545867172046,
+        3.684817788506404
+      ]
+    }
+  },
+  "exclude": {
+    "decisions": 188,
+    "answers_with_decisions": 56,
+    "four_labels": {
+      "agreement_pct": 91.0,
+      "kappa": 0.811
+    },
+    "covered_vs_rest": {
+      "agreement_pct": 98.9,
+      "kappa": 0.972
+    },
+    "covered_vs_rest_weighted": {
+      "agreement_pct": 99.6,
+      "kappa": 0.976
+    },
+    "author_labels_by_judge_label": {
+      "contradicted": {
+        "contradicted": 4,
+        "uncertain": 3,
+        "covered": 1
+      },
+      "covered": {
+        "covered": 46,
+        "uncertain": 5
+      },
+      "missing": {
+        "missing": 131,
+        "covered": 1,
+        "uncertain": 3
+      },
+      "uncertain": {
+        "missing": 5,
+        "uncertain": 1
+      }
+    },
+    "author_minus_judge_coverage_pp": {
+      "A_full": -1.7763568394002505e-15,
+      "C_facts": 0.9057971014492754
+    },
+    "bias_difference_C_minus_A_pp": {
+      "mean": 0.9057971014492772,
+      "ci95": [
+        0.0,
+        2.001493535787252
+      ]
+    }
+  },
+  "covered": {
+    "decisions": 200,
+    "answers_with_decisions": 57,
+    "four_labels": {
+      "agreement_pct": 91.0,
+      "kappa": 0.811
+    },
+    "covered_vs_rest": {
+      "agreement_pct": 95.5,
+      "kappa": 0.888
+    },
+    "covered_vs_rest_weighted": {
+      "agreement_pct": 98.2,
+      "kappa": 0.909
+    },
+    "author_labels_by_judge_label": {
+      "contradicted": {
+        "contradicted": 4,
+        "uncertain": 3,
+        "covered": 1
+      },
+      "covered": {
+        "covered": 46,
+        "uncertain": 5
+      },
+      "missing": {
+        "missing": 131,
+        "covered": 1,
+        "uncertain": 3
+      },
+      "uncertain": {
+        "missing": 5,
+        "uncertain": 1
+      }
+    },
+    "author_minus_judge_coverage_pp": {
+      "A_full": 1.2195121951219505,
+      "C_facts": 2.371541501976285
+    },
+    "bias_difference_C_minus_A_pp": {
+      "mean": 1.1520293068543346,
+      "ci95": [
+        -1.1334884416268725,
+        2.9629629629629637
+      ]
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "point_decisions": 528,
+  "table4_covered_vs_rest": {
+    "reviewer1 / reviewer2": {
+      "agreement_pct": 93.6,
+      "kappa": 0.86
+    },
+    "reviewer1 / judge": {
+      "agreement_pct": 96.2,
+      "kappa": 0.92
+    },
+    "reviewer2 / judge": {
+      "agreement_pct": 94.7,
+      "kappa": 0.89
+    }
+  },
+  "judge_minus_human_coverage": {
+    "A_full": {
+      "mean_pp": -1.8939393939393938,
+      "ci95_pp": [
+        -3.4090909090909087,
+        -0.37878787878787895
+      ]
+    },
+    "C_facts": {
+      "mean_pp": -1.5151515151515158,
+      "ci95_pp": [
+        -3.4090909090909096,
+        0.5681818181818171
+      ]
+    },
+    "C_minus_A": {
+      "mean_pp": 0.37878787878787795,
+      "ci95_pp": [
+        -1.5151515151515154,
+        2.272727272727271
+      ]
+    }
+  },
+  "C_minus_A_on_checked_filings": {
+    "judge": {
+      "mean_pp": 1.1363636363636358,
+      "ci95_pp": [
+        -1.5151515151515154,
+        3.7878787878787867
+      ]
+    },
+    "human": {
+      "mean_pp": 0.7575757575757579,
+      "ci95_pp": [
+        -1.8939393939393936,
+        3.2196969696969697
+      ]
+    }
+  },
+  "claims_supported_vs_rest": {
+    "reviewer1 / reviewer2": {
+      "agreement_pct": 82.0,
+      "kappa": 0.18
+    },
+    "reviewer1 / judge": {
+      "agreement_pct": 66.0,
+      "kappa": 0.32
+    },
+    "reviewer2 / judge": {
+      "agreement_pct": 56.0,
+      "kappa": 0.12
+    }
+  },
+  "claims_judge_not_fully_supported": {
+    "A_full": {
+      "flagged": 63,
+      "of": 2112,
+      "sample_both_reviewers_supported": 15,
+      "sample_any_reviewer_supported": 23,
+      "sample_size": 25
+    },
+    "C_facts": {
+      "flagged": 69,
+      "of": 2112,
+      "sample_both_reviewers_supported": 15,
+      "sample_any_reviewer_supported": 24,
+      "sample_size": 25
+    }
+  },
+  "fully_supported_share_reweighted": {
+    "judge": {
+      "A_full_pct": 97.0,
+      "C_facts_pct": 96.7,
+      "C_minus_A_pp": -0.3,
+      "C_minus_A_ci95_pp": [
+        -0.3,
+        -0.3
+      ]
+    },
+    "reviewer1": {
+      "A_full_pct": 95.0,
+      "C_facts_pct": 99.0,
+      "C_minus_A_pp": 3.9,
+      "C_minus_A_ci95_pp": [
+        -0.6,
+        12.2
+      ]
+    },
+    "reviewer2": {
+      "A_full_pct": 99.6,
+      "C_facts_pct": 99.6,
+      "C_minus_A_pp": -0.0,
+      "C_minus_A_ci95_pp": [
+        -0.7,
+        0.6
+      ]
+    }
+  }
+}
