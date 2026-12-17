@@ -1,0 +1,256 @@
+{
+  "summary": {
+    "answers": 528,
+    "invalid_answers": 0,
+    "summary_tokens": {
+      "median": 2316.0,
+      "min": 1965,
+      "max": 2776,
+      "target_median": 2157.0,
+      "within_10_pct": 65,
+      "revised": 13,
+      "longer_than_facts": 65
+    },
+    "facts_minus_summary": {
+      "astra/core_covered/all": {
+        "facts_pct": 33.01767676767677,
+        "summary_pct": 28.345959595959602,
+        "mean_pp": 4.671717171717171,
+        "ci95_pp": [
+          2.2095959595959602,
+          7.133838383838384
+        ],
+        "documents": 66
+      },
+      "astra/core_covered/within_10_pct": {
+        "facts_pct": 33.26923076923077,
+        "summary_pct": 28.653846153846153,
+        "mean_pp": 4.615384615384617,
+        "ci95_pp": [
+          2.1153846153846163,
+          7.051282051282053
+        ],
+        "documents": 65
+      },
+      "astra/detail_correct/all": {
+        "facts_pct": 30.81487220691766,
+        "summary_pct": 28.49613559840833,
+        "mean_pp": 2.3187366085093353,
+        "ci95_pp": [
+          -0.12563370446893174,
+          4.700236264156719
+        ],
+        "documents": 66
+      },
+      "astra/detail_correct/within_10_pct": {
+        "facts_pct": 31.09663947163947,
+        "summary_pct": 28.80633255633256,
+        "mean_pp": 2.290306915306915,
+        "ci95_pp": [
+          -0.192844308469309,
+          4.7066215034965015
+        ],
+        "documents": 65
+      },
+      "astra/claim_supported/all": {
+        "facts_pct": 98.95833333333334,
+        "summary_pct": 98.67424242424242,
+        "mean_pp": 0.2840909090909091,
+        "ci95_pp": [
+          -0.4734848484848485,
+          1.0416666666666665
+        ],
+        "documents": 66
+      },
+      "astra/claim_supported/within_10_pct": {
+        "facts_pct": 98.9423076923077,
+        "summary_pct": 98.65384615384616,
+        "mean_pp": 0.2884615384615385,
+        "ci95_pp": [
+          -0.4807692307692308,
+          1.0576923076923077
+        ],
+        "documents": 65
+      },
+      "opus/core_covered/all": {
+        "facts_pct": 42.04545454545455,
+        "summary_pct": 38.4469696969697,
+        "mean_pp": 3.598484848484848,
+        "ci95_pp": [
+          0.5050505050505045,
+          6.818181818181819
+        ],
+        "documents": 66
+      },
+      "opus/core_covered/within_10_pct": {
+        "facts_pct": 42.11538461538462,
+        "summary_pct": 38.589743589743584,
+        "mean_pp": 3.5256410256410264,
+        "ci95_pp": [
+          0.3846153846153839,
+          6.730769230769231
+        ],
+        "documents": 65
+      },
+      "opus/detail_correct/all": {
+        "facts_pct": 41.802877257422715,
+        "summary_pct": 37.22585705540251,
+        "mean_pp": 4.577020202020201,
+        "ci95_pp": [
+          1.8106969314355668,
+          7.503716138659319
+        ],
+        "documents": 66
+      },
+      "opus/detail_correct/within_10_pct": {
+        "facts_pct": 41.93317793317794,
+        "summary_pct": 37.478049728049726,
+        "mean_pp": 4.4551282051282035,
+        "ci95_pp": [
+          1.604652292152291,
+          7.389729020979018
+        ],
+        "documents": 65
+      },
+      "opus/claim_supported/all": {
+        "facts_pct": 96.875,
+        "summary_pct": 96.21212121212122,
+        "mean_pp": 0.6628787878787878,
+        "ci95_pp": [
+          -0.7575757575757576,
+          2.083333333333333
+        ],
+        "documents": 66
+      },
+      "opus/claim_supported/within_10_pct": {
+        "facts_pct": 96.82692307692308,
+        "summary_pct": 96.25,
+        "mean_pp": 0.576923076923077,
+        "ci95_pp": [
+          -0.8653846153846154,
+          2.019230769230769
+        ],
+        "documents": 65
+      }
+    }
+  },
+  "second_judge": {
+    "answers": 176,
+    "answers_with_unverified_quotes": 83,
+    "unverified_quotes": 101,
+    "agreement": {
+      "core_covered": {
+        "pairs": 2112,
+        "agreement": 0.9512310606060606,
+        "kappa": 0.8950693151451421,
+        "yes_first_only": 9,
+        "yes_second_only": 94
+      },
+      "claim_supported": {
+        "pairs": 1408,
+        "agreement": 0.9758522727272727,
+        "kappa": 0.0,
+        "yes_first_only": 0,
+        "yes_second_only": 34
+      }
+    },
+    "C_minus_A": {
+      "astra/core_covered": {
+        "first_judge": {
+          "mean_pp": 1.1363636363636365,
+          "ci95_pp": [
+            -1.515151515151515,
+            3.787878787878788
+          ]
+        },
+        "second_judge": {
+          "mean_pp": 1.8939393939393947,
+          "ci95_pp": [
+            -0.37878787878787856,
+            4.166666666666668
+          ]
+        },
+        "change": {
+          "mean_pp": 0.757575757575758,
+          "ci95_pp": [
+            -0.3787878787878782,
+            1.8939393939393943
+          ]
+        },
+        "documents": 22
+      },
+      "opus/core_covered": {
+        "first_judge": {
+          "mean_pp": 5.3030303030303045,
+          "ci95_pp": [
+            2.8409090909090917,
+            7.765151515151516
+          ]
+        },
+        "second_judge": {
+          "mean_pp": 5.113636363636362,
+          "ci95_pp": [
+            1.8939393939393923,
+            8.333333333333334
+          ]
+        },
+        "change": {
+          "mean_pp": -0.18939393939394125,
+          "ci95_pp": [
+            -2.8409090909090917,
+            2.272727272727271
+          ]
+        },
+        "documents": 22
+      },
+      "astra/claim_supported": {
+        "first_judge": {
+          "mean_pp": 0.2840909090909091,
+          "ci95_pp": [
+            -0.5681818181818182,
+            1.1363636363636365
+          ]
+        },
+        "second_judge": {
+          "mean_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "change": {
+          "mean_pp": -0.2840909090909091,
+          "ci95_pp": [
+            -1.1363636363636365,
+            0.5681818181818182
+          ]
+        },
+        "documents": 22
+      },
+      "opus/claim_supported": {
+        "first_judge": {
+          "mean_pp": -0.8522727272727272,
+          "ci95_pp": [
+            -4.829545454545454,
+            3.125
+          ]
+        },
+        "second_judge": {
+          "mean_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "change": {
+          "mean_pp": 0.8522727272727272,
+          "ci95_pp": [
+            -3.125,
+            4.829545454545454
+          ]
+        },
+        "documents": 22
+      }
+    }
+  }
+}

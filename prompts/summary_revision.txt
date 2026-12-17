@@ -1,0 +1,1 @@
+Your summary is {actual} tokens long (cl100k_base); the target is {target} tokens. Rewrite it to about {target} tokens as coherent prose under the same rules. Use only the filing above: compress if it is too long, and restore filing detail already relevant to the same content priorities if it is too short. Return the summary only.

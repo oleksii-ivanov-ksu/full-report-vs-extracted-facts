@@ -13,6 +13,7 @@ This repository holds the code, the inputs, every model answer and judgment, and
 - **Assessors:** GPT-6 Astra and Claude Opus 5.5, two repeats each, 1,144 answers.
 - **Yardstick:** 12 material points per filing, drafted by Opus and audited by Astra before any answer was produced.
 - **Judge:** GPT-6 Astra with the full filing, blind to the input variant. Two human reviewers checked samples of its labels.
+- **Follow-ups:** facts against a prose summary of the same size, and a second judge from another model family (see below).
 - **Statistics:** the filing is the unit; 95% bootstrap intervals over 10,000 draws stratified by sector; sign-flip permutation test for the primary contrast (C − A coverage, Astra).
 
 ## Results
@@ -71,6 +72,37 @@ Coverage is low under both inputs, and the lists of model points and human event
 
 The claim sample deliberately over-represents claims the judge flagged. Agreement on claim support is weak, so treat the claim-support figures with more caution than the coverage figures.
 
+## Follow-up checks
+
+Both were added after the main results were known. Run on the same 66 filings, with the reference points of the main experiment.
+
+### Facts against a prose summary
+
+Is a list of facts better than an ordinary retelling of the same length? GPT-6 Astra wrote a summary of each filing (F) aimed at the token count of its fact set, with one revision if the length was off by more than 10%. A summary has no block IDs, so the answer prompt asked for no quotes, and the answers from the facts were produced again under that prompt (C without quotes). Their values therefore differ from row C above. 528 answers, two repeats, same judge.
+
+| Share, % | Astra: facts | Astra: summary | Difference, pp [95%] | Opus: facts | Opus: summary | Difference, pp [95%] |
+|---|---:|---:|---:|---:|---:|---:|
+| Points covered | 33.0 | 28.3 | +4.7 [2.2; 7.1] | 42.0 | 38.4 | +3.6 [0.5; 6.8] |
+| Details correct | 30.8 | 28.5 | +2.3 [−0.1; 4.7] | 41.8 | 37.2 | +4.6 [1.8; 7.5] |
+| Claims fully supported | 99.0 | 98.7 | +0.3 [−0.5; 1.0] | 96.9 | 96.2 | +0.7 [−0.8; 2.1] |
+
+Summaries had a median of 2,316 tokens (1,965–2,776) against a median target of 2,157. 65 of 66 were within 10% of the target, and 65 were longer than the matching fact set. The comparison covers the whole way of preparing the input; the effect of the quotes alone cannot be separated.
+
+### A second judge
+
+Gemini 3.8 Flash judged the saved A and C answers for the 22 filings of control E (176 answers) with the unchanged judge prompt.
+
+| | Point present in the answer | Claim fully supported |
+|---|---:|---:|
+| Agreement with the Astra judge (κ) | 95.1% (0.90) | 97.6% (0.00) |
+
+| C − A on 22 filings, pp [95%] | Astra judge | Gemini judge | Change |
+|---|---:|---:|---:|
+| Coverage, Astra answers | +1.1 [−1.5; 3.8] | +1.9 [−0.4; 4.2] | +0.8 [−0.4; 1.9] |
+| Coverage, Opus answers | +5.3 [2.8; 7.8] | +5.1 [1.9; 8.3] | −0.2 [−2.8; 2.3] |
+
+Gemini marked all 1,408 claims as fully supported (the Astra judge rejected 34), so this check says nothing about the robustness of the claim-support figures.
+
 ## Human reviewers
 
 - Reviewer 1: Oleksii Ivanov, author of the study.
@@ -116,11 +148,14 @@ python analyze.py --run runs/mine
 |---|---|---:|
 | `python run.py main --yes` | 66 filings, all stages | $1,540 |
 | `python run.py gold --yes` | 68 filings, replication | $675 |
+| `python run.py followup --yes` | summaries, their answers and judgments, second judge | $550 |
 
 Most of the cost is the judge, which reads the whole filing for every answer. Options: `--limit N` first N filings, `--reuse` take the published reference points and facts, `--stages` run selected stages, `--run DIR` output folder, `--workers N` parallel requests. A stopped run resumes with the same command.
 
 ## Known limitations
 
+- The follow-up checks were added after the main results were known. Each summary was prepared once.
+- Second judge: a label was originally to be accepted only if every quote backing it was found verbatim in the cited block. After labels for 90 of 176 answers had been seen, this requirement was dropped: labels come from the first response, and a request is repeated only for structural errors. In 83 answers at least one quote was not found in the cited block (101 quotes; 36 occur in another block, 53 span a block boundary, 12 are not verbatim in the filing). In 49 answers that had been asked twice, no coverage or claim label changed.
 - Six filings per sector do not support sector-level conclusions. The study says nothing about stock returns or portfolio performance.
 - The judge is one of the two assessor models.
 - The human-event reference was marked by a single annotator, one statement per event.
@@ -138,6 +173,7 @@ prompts/          the prompts, as used
 data/             filing lists, filing text in 180-word blocks, human events
 results/main/     reference points, facts, answers, judgments
 results/gold/     the same for the replication, plus point-to-event matches
+results/followup/ summaries, answers, judgments, labels of the second judge
 results/human_checks/   labels of the human reviewers
 results/tables/   output of analyze.py
 ```

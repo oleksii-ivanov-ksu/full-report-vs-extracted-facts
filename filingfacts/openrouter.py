@@ -23,7 +23,8 @@ def load_env(path=ROOT / ".env"):
 
 def model_id(alias):
     load_env()
-    defaults = {"astra": "openai/gpt-6-astra", "opus": "anthropic/claude-opus-5.5"}
+    defaults = {"astra": "openai/gpt-6-astra", "opus": "anthropic/claude-opus-5.5",
+                "gemini": "google/gemini-3.8-flash"}
     return os.environ.get("MODEL_" + alias.upper()) or defaults[alias]
 
 

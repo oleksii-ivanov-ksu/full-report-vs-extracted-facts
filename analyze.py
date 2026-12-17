@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from filingfacts import analysis, data
+from filingfacts import analysis, data, followup
 
 
 def main():
@@ -21,6 +21,10 @@ def main():
             cases = data.cases(name)
             done = {r["case_id"] for r in data.table(folder, "generation", "job_id").values()}
             results[name] = function(folder, [c for c in cases if c["case_id"] in done])
+    extra = followup.analyze(args.run / "followup")
+    if extra:
+        print("analysed the follow-up checks", flush=True)
+        results["followup"] = extra
     human = data.ROOT / "results/human_checks"
     if args.run.resolve() == (data.ROOT / "results").resolve():
         print("analysing the human checks ...", flush=True)

@@ -1,0 +1,19 @@
+Write a self-contained prose summary of the supplied financial filing
+for an analyst who will later assess the company. Use only the filing.
+Apply the following content priorities: select the most material facts covering events, risks, guidance,
+financing and operations, preserving dates, quantities, negations and important qualifications.
+Do not invent a forecast or use later knowledge.
+Keep material amounts, units, periods, comparison bases, business segments
+and qualifications together. Distinguish management expectations from
+reported outcomes. Preserve uncertainty and adverse developments.
+Write coherent paragraphs in English. Do not create a list of facts,
+a table, a JSON object or an investment recommendation.
+Aim for {target} tokens. Return the summary only.
+
+<metadata>
+{metadata}
+</metadata>
+
+<filing>
+{filing}
+</filing>
