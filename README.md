@@ -9,7 +9,7 @@ This repository holds the code, the inputs, every model answer and judgment, and
 ## Design
 
 - **Filings:** 66 filings of US-listed companies (33 10-K, 33 10-Q, 6 per sector).
-- **Inputs:** A full filing; B passages found by BM25/RRF search; C up to 20 extracted facts with quotes; D the facts with surrounding context; E facts with random text (22 filings, control).
+- **Inputs:** A full filing; B passages found by BM25/RRF search; C up to 20 extracted facts with quotes; D the facts with surrounding context; E facts with random text (control).
 - **Assessors:** GPT-6 Astra and Claude Opus 5.5, two repeats each, 1,144 answers.
 - **Yardstick:** 12 material points per filing, drafted by Opus and audited by Astra before any answer was produced.
 - **Judge:** GPT-6 Astra with the full filing, blind to the input variant. Two human reviewers checked samples of its labels.
@@ -24,9 +24,9 @@ This repository holds the code, the inputs, every model answer and judgment, and
 | B passages | 11,796 | 22.4 / 30.7 | 99.0 / 94.3 |
 | C facts with quotes | 2,157 | 32.4 / 41.0 | 99.0 / 94.5 |
 | D facts with context | 11,869 | 31.9 / 39.8 | 99.2 / 96.0 |
-| E facts with random text | 11,860 | 31.1 / 41.1 | 99.4 / 96.6 |
+| E facts with random text | 11,792 | 31.9 / 39.6 | 99.4 / 95.2 |
 
-E was run on 22 of the 66 filings, so its row is not directly comparable with the others.
+E was first run on 22 filings; the other 44 were added after the main results were known. The row covers all 66 (see the follow-up checks).
 
 With facts instead of the full filing, no loss of coverage or claim support was found. Coverage was slightly higher: +2.3 pp [0.2; 4.4] for Astra (permutation p = 0.058) and +4.4 pp [2.1; 6.7] for Opus (p = 0.002).
 
@@ -74,7 +74,7 @@ The claim sample deliberately over-represents claims the judge flagged. Agreemen
 
 ## Follow-up checks
 
-Both were added after the main results were known. Run on the same 66 filings, with the reference points of the main experiment.
+All three were added after the main results were known. They use the same 66 filings and the reference points of the main experiment.
 
 ### Facts against a prose summary
 
@@ -90,7 +90,7 @@ Summaries had a median of 2,316 tokens (1,965–2,776) against a median target o
 
 ### A second judge
 
-Gemini 3.8 Flash judged the saved A and C answers for the 22 filings of control E (176 answers) with the unchanged judge prompt.
+Gemini 3.8 Flash judged the saved A and C answers for the 22 filings of the first control E (176 answers) with the unchanged judge prompt.
 
 | | Point present in the answer | Claim fully supported |
 |---|---:|---:|
@@ -102,6 +102,24 @@ Gemini 3.8 Flash judged the saved A and C answers for the 22 filings of control 
 | Coverage, Opus answers | +5.3 [2.8; 7.8] | +5.1 [1.9; 8.3] | −0.2 [−2.8; 2.3] |
 
 Gemini marked all 1,408 claims as fully supported (the Astra judge rejected 34), so this check says nothing about the robustness of the claim-support figures.
+
+### Control E on all filings
+
+Does it matter that the added text in D surrounds the quotes? E replaces it with random blocks of the same budget. The control was first run on 22 filings; it was then extended to the other 44 with the same construction, prompts and judge (176 answers).
+
+| Astra, pp [95%] | all 66 | first 22 | added 44 |
+|---|---:|---:|---:|
+| Points covered, E − D | 0.0 [−1.3; 1.2] | +1.3 [−0.2; 2.8] | −0.7 [−1.9; 0.6] |
+| Details correct, E − D | −0.2 [−1.5; 1.0] | +1.0 [−0.5; 2.5] | −0.8 [−2.3; 0.6] |
+| Claims fully supported, E − D | +0.2 [−0.4; 0.9] | 0.0 [−0.6; 0.6] | +0.3 [−0.6; 1.3] |
+
+| Opus, pp [95%] | all 66 | first 22 | added 44 |
+|---|---:|---:|---:|
+| Points covered, E − D | −0.1 [−1.6; 1.3] | +1.1 [−1.5; 3.8] | −0.8 [−2.4; 0.9] |
+| Details correct, E − D | 0.0 [−1.4; 1.5] | +1.0 [−0.8; 2.8] | −0.5 [−2.2; 1.3] |
+| Claims fully supported, E − D | −0.9 [−2.2; 0.4] | 0.0 [−2.0; 2.0] | −1.3 [−2.7; 0.1] |
+
+On all 66 filings no advantage of the neighbouring blocks over random ones was found. The input-availability check was not run for the 44 added E inputs, so `input_availability_pct` for E still covers 22 filings.
 
 ## Human reviewers
 
@@ -148,13 +166,14 @@ python analyze.py --run runs/mine
 |---|---|---:|
 | `python run.py main --yes` | 66 filings, all stages | $1,540 |
 | `python run.py gold --yes` | 68 filings, replication | $675 |
-| `python run.py followup --yes` | summaries, their answers and judgments, second judge | $550 |
+| `python run.py followup --yes` | summaries, their answers and judgments, second judge, control E | $720 |
 
 Most of the cost is the judge, which reads the whole filing for every answer. Options: `--limit N` first N filings, `--reuse` take the published reference points and facts, `--stages` run selected stages, `--run DIR` output folder, `--workers N` parallel requests. A stopped run resumes with the same command.
 
 ## Known limitations
 
 - The follow-up checks were added after the main results were known. Each summary was prepared once.
+- The E answers for the 44 added filings were collected about a week after the D answers through the same model aliases, so a model change in between cannot be excluded.
 - Second judge: a label was originally to be accepted only if every quote backing it was found verbatim in the cited block. After labels for 90 of 176 answers had been seen, this requirement was dropped: labels come from the first response, and a request is repeated only for structural errors. In 83 answers at least one quote was not found in the cited block (101 quotes; 36 occur in another block, 53 span a block boundary, 12 are not verbatim in the filing). In 49 answers that had been asked twice, no coverage or claim label changed.
 - Six filings per sector do not support sector-level conclusions. The study says nothing about stock returns or portfolio performance.
 - The judge is one of the two assessor models.
@@ -173,7 +192,7 @@ prompts/          the prompts, as used
 data/             filing lists, filing text in 180-word blocks, human events
 results/main/     reference points, facts, answers, judgments
 results/gold/     the same for the replication, plus point-to-event matches
-results/followup/ summaries, answers, judgments, labels of the second judge
+results/followup/ summaries, answers, judgments, second-judge labels, added E runs
 results/human_checks/   labels of the human reviewers
 results/tables/   output of analyze.py
 ```

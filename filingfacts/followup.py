@@ -1,4 +1,4 @@
-"""Two follow-up checks: facts against a prose summary, and a second judge."""
+"""Follow-up checks: facts against a prose summary, a second judge, control E on all filings."""
 import random
 import statistics
 
@@ -10,13 +10,14 @@ from . import openrouter as llm
 from . import textproc as p
 from .analysis import coverage_metrics, mean, sample_indices
 from .pipeline import Run
+from .variants import build
 
 SEED = 20261217
 TOLERANCE = 0.10
 VARIANTS = ["C_noquote", "F_summary"]
 JUDGED = ["A_full", "C_facts"]
 METRICS = ["core_covered", "detail_correct", "claim_supported"]
-STAGES = ["summary", "generation", "evaluation", "second_judge"]
+STAGES = ["summary", "generation", "evaluation", "second_judge", "context_control"]
 QUOTE_ERROR = "source evidence not found"
 USABLE = ["ok", "invalid_json", "truncated"]
 
@@ -137,6 +138,85 @@ class FollowUp(Run):
 
         self.map("second_judge", [j for j in jobs if j["job_id"] not in done], worker)
 
+    def context_control(self):
+        """Control E for the filings that did not have it in the main experiment."""
+        done = self.table("control_judgments", "job_id")
+        answers = self.table("control_generation", "job_id")
+        jobs = [{"job_id": f"{cid}-{model}-E_random-{repeat}", "case_id": cid, "model": model,
+                 "variant": "E_random", "repeat": repeat}
+                for cid, c in self.by_case.items() if not c["context_control"]
+                for model in data.MODELS for repeat in [1, 2]]
+
+        def worker(job):
+            case = self.by_case[job["case_id"]]
+            source = self.blocks(case)
+            row = answers.get(job["job_id"])
+            if row is None:
+                evidence = control_input(case, source, self.facts[case["case_id"]]["accepted"])
+                text = p.case_header(data.header_case(case)) + "\n\nFILING EVIDENCE\n" + evidence
+                rec = llm.call(llm.request(job["model"], data.prompt("view"), text, 5000))
+                if rec["status"] not in USABLE:
+                    return rec["status"]
+                valid = rec["status"] == "ok" and val.view_valid(rec.get("parsed"))
+                row = {**job, "valid": valid, "answer": rec.get("parsed"), "usage": rec.get("usage"),
+                       "elapsed_seconds": rec.get("elapsed_seconds")}
+                self.save("control_generation", row)
+            if not row["valid"]:
+                self.save("control_judgments", {"job_id": job["job_id"], "evaluation": None})
+                return
+            targets = val.targets(self.reference(case))
+            units = val.answer_units(row["answer"])
+            body = {"metadata": data.metadata(case), "source_blocks": source, "targets": targets,
+                    "answer_units": units}
+            rec, errors = self.judge("joint", body, units, targets, source, 18000)
+            if errors:
+                return "; ".join(errors[:3])
+            self.save("control_judgments", {"job_id": job["job_id"], "evaluation": rec["parsed"]})
+
+        self.map("context_control", [j for j in jobs if j["job_id"] not in done], worker)
+
+
+def control_input(case, blocks, facts):
+    return build(case["case_id"], blocks, facts, "main", True)["inputs"]["E_random"]
+
+
+def control_comparison(folder, cases, reference):
+    published = data.ROOT / "results/main"
+    answers = data.table(published, "generation", "job_id")
+    judgments = data.table(published, "judgments", "job_id")
+    facts = data.table(published, "facts", "case_id")
+    added = data.table(folder, "control_judgments", "job_id")
+    evaluations = {job_id: judgments[job_id]["evaluation"] if answers[job_id]["valid"] else None
+                   for job_id, a in answers.items() if a["variant"] in ["D_context", "E_random"]}
+    evaluations.update({job_id: row["evaluation"] for job_id, row in added.items()})
+    rows = []
+    for job_id, evaluation in evaluations.items():
+        case_id, model, variant, _ = job_id.split("-")
+        rows.append({"case_id": case_id, "model": model, "variant": variant,
+                     **score(reference[case_id], evaluation)})
+    sizes = [p.tokens(control_input(c, data.blocks("main", c["case_id"]), facts[c["case_id"]]["accepted"]))
+             for c in cases]
+    out = {"added_answers": len(added),
+           "E_tokens": {"median": statistics.median(sizes), "min": min(sizes), "max": max(sizes)},
+           "E_minus_D": {}}
+    subsets = {"all": cases, "first_22": [c for c in cases if c["context_control"]],
+               "added": [c for c in cases if not c["context_control"]]}
+    for model in data.MODELS:
+        mine = [r for r in rows if r["model"] == model]
+        for metric in METRICS:
+            means = cell_means(mine, metric)
+            for name, subset in subsets.items():
+                usable = [c for c in subset
+                          if all(means.get((c["case_id"], v)) is not None for v in ["D_context", "E_random"])]
+                if not usable:
+                    continue
+                d = [means[c["case_id"], "D_context"] for c in usable]
+                e = [means[c["case_id"], "E_random"] for c in usable]
+                out["E_minus_D"][f"{model}/{metric}/{name}"] = {
+                    "D_pct": mean(d) * 100, "E_pct": mean(e) * 100,
+                    **interval(np.subtract(e, d), usable), "documents": len(usable)}
+    return out
+
 
 def score(reference, evaluation):
     if evaluation is None:
@@ -249,4 +329,6 @@ def analyze(folder):
         out["summary"] = summary_comparison(folder, [c for c in cases if c["case_id"] in done], reference)
     if data.find(folder, "second_judge"):
         out["second_judge"] = second_judge_comparison(folder, cases, reference)
+    if data.find(folder, "control_judgments"):
+        out["control_E"] = control_comparison(folder, cases, reference)
     return out
