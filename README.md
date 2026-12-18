@@ -90,18 +90,18 @@ Summaries had a median of 2,316 tokens (1,965–2,776) against a median target o
 
 ### A second judge
 
-Gemini 3.8 Flash judged the saved A and C answers for the 22 filings of the first control E (176 answers) with the unchanged judge prompt.
+Gemini 3.8 Flash judged all saved A and C answers (528 answers, 66 filings) with the unchanged judge prompt.
 
 | | Point present in the answer | Claim fully supported |
 |---|---:|---:|
-| Agreement with the Astra judge (κ) | 95.1% (0.90) | 97.6% (0.00) |
+| Agreement with the Astra judge (κ) | 95.1% (0.89) | 96.9% (0.03) |
 
-| C − A on 22 filings, pp [95%] | Astra judge | Gemini judge | Change |
+| C − A on 66 filings, pp [95%] | Astra judge | Gemini judge | Change |
 |---|---:|---:|---:|
-| Coverage, Astra answers | +1.1 [−1.5; 3.8] | +1.9 [−0.4; 4.2] | +0.8 [−0.4; 1.9] |
-| Coverage, Opus answers | +5.3 [2.8; 7.8] | +5.1 [1.9; 8.3] | −0.2 [−2.8; 2.3] |
+| Coverage, Astra answers | +2.3 [0.2; 4.4] | +2.1 [0.1; 4.1] | −0.2 [−1.4; 1.0] |
+| Coverage, Opus answers | +4.4 [2.1; 6.7] | +4.0 [1.4; 6.6] | −0.3 [−2.2; 1.6] |
 
-Gemini marked all 1,408 claims as fully supported (the Astra judge rejected 34), so this check says nothing about the robustness of the claim-support figures.
+Gemini marked 4,222 of 4,224 claims as fully supported (the Astra judge, 4,092), so this check says nothing about the robustness of the claim-support figures. In 207 of the 528 answers at least one evidence quote was not found in the cited block (300 quotes; 50 of them are not found verbatim anywhere in the filing); `unverified_quotes` in `second_judge.jsonl.gz` counts them per answer.
 
 ### Control E on all filings
 
@@ -166,7 +166,7 @@ python analyze.py --run runs/mine
 |---|---|---:|
 | `python run.py main --yes` | 66 filings, all stages | $1,540 |
 | `python run.py gold --yes` | 68 filings, replication | $675 |
-| `python run.py followup --yes` | summaries, their answers and judgments, second judge, control E | $730 |
+| `python run.py followup --yes` | summaries, their answers and judgments, second judge, control E | $760 |
 
 Most of the cost is the judge, which reads the whole filing for every answer. Options: `--limit N` first N filings, `--reuse` take the published reference points and facts, `--stages` run selected stages, `--run DIR` output folder, `--workers N` parallel requests. A stopped run resumes with the same command.
 
@@ -174,7 +174,7 @@ Most of the cost is the judge, which reads the whole filing for every answer. Op
 
 - The follow-up checks were added after the main results were known. Each summary was prepared once.
 - The E answers for the 44 added filings were collected about a week after the D answers through the same model aliases, so a model change in between cannot be excluded.
-- Second judge: a label was originally to be accepted only if every quote backing it was found verbatim in the cited block. After labels for 90 of 176 answers had been seen, this requirement was dropped: labels come from the first response, and a request is repeated only for structural errors. In 83 answers at least one quote was not found in the cited block (101 quotes; 36 occur in another block, 53 span a block boundary, 12 are not verbatim in the filing). In 49 answers that had been asked twice, no coverage or claim label changed.
+- Second judge: a label was originally to be accepted only if every quote backing it was found verbatim in the cited block. After labels for 90 of the first 176 answers had been seen, this requirement was dropped: labels come from the first response, and a request is repeated only for structural errors. Over all 528 answers, at least one quote was not found in the cited block in 207 answers (300 quotes; 127 occur in another block, 123 span a block boundary, 50 are not verbatim in the filing). In 73 answers that had been asked twice, one of 876 coverage labels and none of 584 claim labels changed.
 - Six filings per sector do not support sector-level conclusions. The study says nothing about stock returns or portfolio performance.
 - The judge is one of the two assessor models.
 - The human-event reference was marked by a single annotator, one statement per event.

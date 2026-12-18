@@ -6,7 +6,7 @@ from pathlib import Path
 from filingfacts import data, followup, openrouter
 from filingfacts.pipeline import STAGES, Run
 
-FULL_COST_USD = {"main": 1540, "gold": 675, "followup": 730}
+FULL_COST_USD = {"main": 1540, "gold": 675, "followup": 760}
 ALL_STAGES = {**STAGES, "followup": followup.STAGES}
 REUSABLE = {"main": [("reference_points", "reference"), ("facts", "extraction")],
             "gold": [("facts", "extraction"), ("reference12", "reference12"), ("matches", "match")]}

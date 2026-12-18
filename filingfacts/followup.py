@@ -108,7 +108,7 @@ class FollowUp(Run):
         answers = data.table(self.published, "generation", "job_id")
         done = self.table("second_judge", "job_id")
         jobs = [{"job_id": f"{cid}-{model}-{variant}-{repeat}", "case_id": cid}
-                for cid, c in self.by_case.items() if c["context_control"]
+                for cid in self.by_case
                 for model in data.MODELS for variant in JUDGED for repeat in [1, 2]]
 
         def worker(job):
