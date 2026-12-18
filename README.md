@@ -119,7 +119,7 @@ Does it matter that the added text in D surrounds the quotes? E replaces it with
 | Details correct, E − D | 0.0 [−1.4; 1.5] | +1.0 [−0.8; 2.8] | −0.5 [−2.2; 1.3] |
 | Claims fully supported, E − D | −0.9 [−2.2; 0.4] | 0.0 [−2.0; 2.0] | −1.3 [−2.7; 0.1] |
 
-On all 66 filings no advantage of the neighbouring blocks over random ones was found. The input-availability check was not run for the 44 added E inputs, so `input_availability_pct` for E still covers 22 filings.
+On all 66 filings no advantage of the neighbouring blocks over random ones was found. The input-availability check of E was completed afterwards on all 66 inputs with Opus 5.5 as judge, because the Astra usage limit was reached. Opus finds 80.4% of the material points in the E input (78.4% on the first 22 filings, 81.4% on the added 44). On the first 22 filings, the original Astra check gave 76.9%; the two judges agree on 95.5% of 264 labels (per-filing correlation 0.85). `input_availability_pct` in `main.json` keeps the Astra figure for 22 filings.
 
 ## Human reviewers
 
@@ -166,7 +166,7 @@ python analyze.py --run runs/mine
 |---|---|---:|
 | `python run.py main --yes` | 66 filings, all stages | $1,540 |
 | `python run.py gold --yes` | 68 filings, replication | $675 |
-| `python run.py followup --yes` | summaries, their answers and judgments, second judge, control E | $720 |
+| `python run.py followup --yes` | summaries, their answers and judgments, second judge, control E | $730 |
 
 Most of the cost is the judge, which reads the whole filing for every answer. Options: `--limit N` first N filings, `--reuse` take the published reference points and facts, `--stages` run selected stages, `--run DIR` output folder, `--workers N` parallel requests. A stopped run resumes with the same command.
 

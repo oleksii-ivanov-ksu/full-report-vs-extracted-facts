@@ -442,5 +442,19 @@
         "documents": 44
       }
     }
+  },
+  "control_E_availability": {
+    "documents": 66,
+    "opus_pct": {
+      "all": 80.42929292929293,
+      "first_22": 78.4090909090909,
+      "added": 81.43939393939394
+    },
+    "astra_first_22_pct": 76.8939393939394,
+    "label_agreement_first_22": {
+      "labels": 264,
+      "agreement": 0.9545454545454546
+    },
+    "per_filing_correlation_first_22": 0.8461298797470179
   }
 }

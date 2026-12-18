@@ -17,7 +17,7 @@ TOLERANCE = 0.10
 VARIANTS = ["C_noquote", "F_summary"]
 JUDGED = ["A_full", "C_facts"]
 METRICS = ["core_covered", "detail_correct", "claim_supported"]
-STAGES = ["summary", "generation", "evaluation", "second_judge", "context_control"]
+STAGES = ["summary", "generation", "evaluation", "second_judge", "context_control", "control_availability"]
 QUOTE_ERROR = "source evidence not found"
 USABLE = ["ok", "invalid_json", "truncated"]
 
@@ -175,6 +175,32 @@ class FollowUp(Run):
 
         self.map("context_control", [j for j in jobs if j["job_id"] not in done], worker)
 
+    def control_availability(self):
+        """Input availability of control E on all filings, judged by Opus because Astra hit its usage limit."""
+        done = self.table("control_input", "job_id")
+
+        def worker(case):
+            cid = case["case_id"]
+            built = build(cid, self.blocks(case), self.facts[cid]["accepted"], "main", True)
+            units, targets = built["input_units"]["E_random"], val.targets(self.reference(case))
+            body = {"metadata": data.metadata(case), "targets": targets, "answer_units": units}
+            system = data.prompt("input")
+            rec = llm.call(llm.request("opus", system, body, 16000))
+            if rec["status"] not in USABLE:
+                return rec["status"]
+            errors = val.score_errors(rec.get("parsed"), targets, units, None)
+            if errors:
+                repair = {**body, "previous_output": rec.get("parsed"), "validation_errors": errors}
+                rec = llm.call(llm.request("opus", system, repair, 16000))
+                errors = val.score_errors(rec.get("parsed"), targets, units, None)
+            if rec["status"] != "ok":
+                errors.append(rec["status"])
+            if errors:
+                return "; ".join(errors[:3])
+            self.save("control_input", {"job_id": cid, "evaluation": rec["parsed"]})
+
+        self.map("control_availability", [c for c in self.cases if c["case_id"] not in done], worker)
+
 
 def control_input(case, blocks, facts):
     return build(case["case_id"], blocks, facts, "main", True)["inputs"]["E_random"]
@@ -216,6 +242,26 @@ def control_comparison(folder, cases, reference):
                     "D_pct": mean(d) * 100, "E_pct": mean(e) * 100,
                     **interval(np.subtract(e, d), usable), "documents": len(usable)}
     return out
+
+
+def availability_comparison(folder, cases, reference):
+    opus = data.table(folder, "control_input", "job_id")
+    astra = data.table(data.ROOT / "results/main", "input_judgments", "job_id")
+    share = {c["case_id"]: coverage_metrics(reference[c["case_id"]], opus[c["case_id"]]["evaluation"]["evaluations"])
+             ["core_covered"] for c in cases}
+    first = [c["case_id"] for c in cases if c["context_control"]]
+    by_astra = {c: coverage_metrics(reference[c], astra[f"{c}-E_random"]["evaluation"]["evaluations"])["core_covered"]
+                for c in first}
+    pairs = [(x["core_label"], y["core_label"]) for c in first
+             for x, y in zip(sorted(astra[f"{c}-E_random"]["evaluation"]["evaluations"], key=lambda e: e["atom_id"]),
+                             sorted(opus[c]["evaluation"]["evaluations"], key=lambda e: e["atom_id"]))]
+    return {"documents": len(share), "opus_pct": {
+                "all": mean(share.values()) * 100, "first_22": mean(share[c] for c in first) * 100,
+                "added": mean(v for c, v in share.items() if c not in first) * 100},
+            "astra_first_22_pct": mean(by_astra.values()) * 100,
+            "label_agreement_first_22": {"labels": len(pairs), "agreement": sum(a == b for a, b in pairs) / len(pairs)},
+            "per_filing_correlation_first_22": float(np.corrcoef([by_astra[c] for c in first],
+                                                                 [share[c] for c in first])[0, 1])}
 
 
 def score(reference, evaluation):
@@ -331,4 +377,6 @@ def analyze(folder):
         out["second_judge"] = second_judge_comparison(folder, cases, reference)
     if data.find(folder, "control_judgments"):
         out["control_E"] = control_comparison(folder, cases, reference)
+    if data.find(folder, "control_input"):
+        out["control_E_availability"] = availability_comparison(folder, cases, reference)
     return out
