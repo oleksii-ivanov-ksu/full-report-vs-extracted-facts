@@ -33,15 +33,15 @@ def save(fig, name):
 
 
 def design():
-    fig, ax = plt.subplots(figsize=(6.7, 4.6))
+    fig, ax = plt.subplots(figsize=(6.7, 5.4))
     ax.set_xlim(-1, 101)
-    ax.set_ylim(0, 71)
+    ax.set_ylim(-13, 71)
     ax.axis("off")
 
-    def box(x, y, w, h, text, fill="#ffffff"):
+    def box(x, y, w, h, text, fill="#ffffff", fs=10.5):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4,rounding_size=1.2",
                                     fc=fill, ec=INK, lw=.8))
-        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=10.5, linespacing=1.2)
+        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, linespacing=1.2)
 
     def arrow(x1, y1, x2, y2):
         ax.annotate("", xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle="-|>", color=INK, lw=.8))
@@ -53,15 +53,17 @@ def design():
     ax.text(50, 52, "Input to the model: one of the variants", ha="center", va="center", fontsize=10.5)
     labels = ["A\nFull text\nof the filing", "B\nPassages\nfound by\nkeyword search",
               "C\nExtracted\nfacts with\nquotes", "D\nFacts with\nsurrounding\ntext",
-              "E\nFacts with\nrandom text\n(control)"]
-    for x, label in zip([1.5, 21.25, 41, 60.75, 80.5], labels):
-        box(x, 34.5, 18, 14.5, label)
+              "E\nFacts with\nrandom text\n(control)", "F\nCoherent\nsummary\nof the filing"]
+    for k, label in enumerate(labels):
+        box(1.0 + k * 16.4, 34.5, 15.2, 14.5, label, fs=9.2)
     arrow(50, 32.4, 50, 27.6)
     box(28, 18, 44, 9, "Investment assessment with\nan explanation (Astra, Opus)")
     arrow(50, 17.4, 50, 12.6)
     box(31, 2, 38, 10, "LLM judge (Astra):\ncoverage of points and\nsupport for claims")
     box(1, 2, 23, 10, "Important points\nof each filing\n(reference list)", "#eeeeee")
     box(76, 2, 23, 10, "Human check\nof the judge's\nlabels", "#eeeeee")
+    arrow(50, 1.4, 50, -1.4)
+    box(31, -12, 38, 10, "Second LLM judge (Gemini):\nanswers A and C")
     arrow(24.6, 7, 30.4, 7)
     arrow(69.6, 7, 75.4, 7)
     save(fig, "design.png")
